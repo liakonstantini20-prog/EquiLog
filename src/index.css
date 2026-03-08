@@ -1,0 +1,294 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════
+   EquiLog Design System — Premium Equestrian
+   ═══════════════════════════════════════════ */
+
+@theme {
+  /* ── Primary: Deep Forest Green ── */
+  --color-primary-50: #EDF5F0;
+  --color-primary-100: #D5E8DB;
+  --color-primary-200: #A8D1B5;
+  --color-primary-300: #6FB38A;
+  --color-primary-400: #3D8A5F;
+  --color-primary-500: #276B47;
+  --color-primary-600: #1F4D3A;
+  --color-primary-700: #1A3F30;
+  --color-primary-800: #143226;
+  --color-primary-900: #0E241B;
+  --color-primary-950: #081610;
+
+  /* ── Accent: Warm Sand / Beige ── */
+  --color-sand-50: #FBF9F5;
+  --color-sand-100: #F5F0E6;
+  --color-sand-200: #EDE4D2;
+  --color-sand-300: #E8DCC8;
+  --color-sand-400: #D4C5A8;
+  --color-sand-500: #BBA87E;
+  --color-sand-600: #9C8A63;
+  --color-sand-700: #7A6C4E;
+  --color-sand-800: #5A503B;
+  --color-sand-900: #3B3427;
+
+  /* ── Neutrals (warm-tinted) ── */
+  --color-surface: #FFFFFF;
+  --color-background: #F7F8F7;
+  --color-muted: #9CA3AF;
+
+  /* ── Semantic ── */
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --color-info: #3B82F6;
+
+  /* ── Shadows ── */
+  --shadow-card: 0 1px 3px rgba(31, 77, 58, 0.06), 0 1px 2px rgba(31, 77, 58, 0.04);
+  --shadow-card-hover: 0 10px 25px rgba(31, 77, 58, 0.10), 0 4px 10px rgba(31, 77, 58, 0.06);
+  --shadow-elevated: 0 20px 50px rgba(31, 77, 58, 0.12), 0 8px 20px rgba(31, 77, 58, 0.08);
+  --shadow-sidebar: 4px 0 24px rgba(31, 77, 58, 0.08);
+
+  /* ── Border Radius ── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* ── Transitions ── */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 150ms var(--ease-out-expo);
+  --transition-base: 250ms var(--ease-out-expo);
+  --transition-slow: 400ms var(--ease-out-expo);
+}
+
+/* ── Base ── */
+@layer base {
+  body {
+    @apply bg-background text-gray-900 antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  }
+
+  /* Premium scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-primary-200);
+    border-radius: var(--radius-full);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary-300);
+  }
+
+  /* Custom range slider styling */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: var(--color-sand-200);
+    outline: none;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--color-primary-600);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(31, 77, 58, 0.3);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+    box-shadow: 0 4px 12px rgba(31, 77, 58, 0.4);
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--color-primary-600);
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 8px rgba(31, 77, 58, 0.3);
+  }
+}
+
+/* ── Animations ── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulse-soft {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* ── Utility Classes ── */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s var(--ease-out-expo) both;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s var(--ease-out-expo) both;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.4s var(--ease-out-expo) both;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s var(--ease-out-expo) both;
+  }
+
+  /* Staggered animation delays */
+  .delay-1 {
+    animation-delay: 50ms;
+  }
+
+  .delay-2 {
+    animation-delay: 100ms;
+  }
+
+  .delay-3 {
+    animation-delay: 150ms;
+  }
+
+  .delay-4 {
+    animation-delay: 200ms;
+  }
+
+  .delay-5 {
+    animation-delay: 250ms;
+  }
+
+  .delay-6 {
+    animation-delay: 300ms;
+  }
+
+  /* Card hover lift */
+  .hover-lift {
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* Glass effect */
+  .glass {
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    background: rgba(255, 255, 255, 0.75);
+  }
+
+  /* Forest gradient */
+  .gradient-forest {
+    background: linear-gradient(135deg, var(--color-primary-700) 0%, var(--color-primary-600) 50%, var(--color-primary-500) 100%);
+  }
+
+  .gradient-forest-dark {
+    background: linear-gradient(180deg, var(--color-primary-800) 0%, var(--color-primary-700) 100%);
+  }
+
+  /* Sand gradient */
+  .gradient-sand {
+    background: linear-gradient(135deg, var(--color-sand-100) 0%, var(--color-sand-200) 100%);
+  }
+
+  /* Font display */
+  .font-display {
+    font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  }
+
+  /* Shimmer loading */
+  .shimmer {
+    background: linear-gradient(90deg, var(--color-sand-100) 25%, var(--color-sand-50) 50%, var(--color-sand-100) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
